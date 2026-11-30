@@ -213,7 +213,7 @@ footer a{color:#ffad69!important}
 }
 @media(prefers-reduced-motion:reduce){.animated-title .title-letter{animation:none}.animated-title .title-letter:first-child{color:#ff7900;text-shadow:0 0 12px #ff7900}}
 </style>
-</head>
+<style id="central-workspace-style">.creative-central-form{text-align:left;display:grid;gap:12px;margin:18px 0}.creative-central-form label{display:grid;gap:6px}.creative-central-form input,.creative-central-form textarea{width:100%;padding:12px;border:1px solid var(--site-border,#c7d8c6);border-radius:12px;font:inherit}.creative-central-form button{justify-self:start;border:0;cursor:pointer}.creative-central-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.creative-central-actions button{border:1px solid var(--site-border,#c7d8c6);border-radius:999px;padding:8px 14px;cursor:pointer}.creative-central-form button:disabled,.creative-central-actions button:disabled{opacity:.55}</style></head>
 <body>
 <style id="mon-univers-central-notice">.mon-univers-central-notice{margin:14px auto;max-width:1180px;padding:13px 17px;border:1px solid #6b8ee6;border-radius:14px;background:linear-gradient(110deg,#14254a,#211b49);color:#eef5ff;font:500 14px/1.55 system-ui,sans-serif;box-shadow:0 8px 26px #0002}.mon-univers-central-notice strong{display:block;color:#9fe9ff;margin-bottom:3px}.mon-univers-central-notice a{color:#b9d9ff;font-weight:700;text-decoration:underline}@media(max-width:600px){.mon-univers-central-notice{margin:10px 12px;padding:11px 13px;font-size:12px}}</style>
 <div class="mon-univers-central-notice" role="note"><strong>Infrastructure centrale — Mon Univers</strong>Espace Créatif est uniquement l’interface de création. Tous les contenus, projets, fichiers, paramètres et sauvegardes sont enregistrés exclusivement dans Mon Univers, dans l’espace Espace Créatif. Aucun stockage indépendant n’est autorisé sur ce site.<br><a href="https://mon-univers.rodolphetorrestirado.com/" target="_blank" rel="noopener noreferrer">Ouvrir Mon Univers</a></div>
@@ -255,6 +255,20 @@ footer a{color:#ffad69!important}
         <p>Créer des contacts, échanger des idées, former des duos. Parce que la création prend tout son sens lorsqu'elle est partagée avec les autres.</p>
       </div>
     </section>
+    <section id="espace-creatif-central" class="duo" hidden aria-labelledby="espace-creatif-central-title">
+      <div class="duo-card">
+        <h2 id="espace-creatif-central-title">Mon espace de création</h2>
+        <p>Crée, retrouve et modifie tes projets. Chaque enregistrement est conservé exclusivement dans Mon Univers, dans l’espace Espace Créatif.</p>
+        <form class="creative-central-form">
+          <label>Titre<input name="title" maxlength="160" required></label>
+          <label>Résumé<input name="summary" maxlength="500"></label>
+          <label>Contenu de la création<textarea name="body" rows="6" maxlength="30000"></textarea></label>
+          <button class="duo-btn" type="submit">Enregistrer dans Mon Univers</button>
+        </form>
+        <p data-status role="status" aria-live="polite"></p>
+        <div data-list></div>
+      </div>
+    </section>
     <section id="contact-accueil" aria-labelledby="contact-accueil-titre">
       <h2 id="contact-accueil-titre">Me contacter</h2>
       <p class="lead">Une idée, un texte ou une mélodie ? Parlons de votre projet créatif.</p>
@@ -290,5 +304,6 @@ footer a{color:#ffad69!important}
 (()=>{const url='https://lsvfgknxxbhpsgptfxwt.supabase.co',key='sb_publishable_EOu9Iteyr3zDCkWOMGzSUA_-6SM04ZM';const central=window.supabase.createClient(url,key,{auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});window.MON_UNIVERS_CENTRAL=central;(async()=>{try{const p=new URLSearchParams(location.hash.slice(1));const tokenHash=p.get('token_hash');if(tokenHash&&p.get('type')==='email'){const {error}=await central.auth.verifyOtp({token_hash:tokenHash,type:'email'});if(error)throw error;history.replaceState(null,'',location.pathname+location.search);}const {data,error}=await central.auth.getUser();if(error)throw error;if(data.user){const {data:access,error:a}=await central.from('app_access').select('access_level,managed_apps!inner(slug)').eq('user_id',data.user.id).eq('managed_apps.slug','espace-creatif').maybeSingle();if(a)throw a;if(!access)throw new Error('Accès Espace Créatif non attribué dans Mon Univers.');window.dispatchEvent(new CustomEvent('mon-univers-ready',{detail:{user:data.user,access:access.access_level}}));}}catch(error){console.warn('Connexion Mon Univers :',error.message);}})();})();
 </script>
 <script src="/assets/central-notice.js" defer></script>
+<script src="/assets/central-workspace.js?v=1" defer></script>
 </body>
 </html>
