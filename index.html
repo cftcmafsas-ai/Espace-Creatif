@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>L'Espace Créatif — Musique & Écriture</title>
-  <meta name="description" content="Un espace ouvert pour s'exprimer, écrire des chansons, des livres et créer des liens.">
+  <title>Esprit Créatif — L’univers de la création</title>
+  <meta name="description" content="Esprit Créatif : un univers pour écrire, composer, partager et rencontrer d’autres créateurs.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
@@ -135,19 +135,60 @@ header nav a:hover{filter:saturate(1.08);transform:translateY(-2px);box-shadow:0
 @media(max-width:640px){header nav a{min-width:0;padding:8px 12px}}
 
 
+
+/* ESPRIT CREATIF — refonte orange électrique */
+:root{color-scheme:dark;--site-bg:#100b08;--site-card:#1c120d;--site-text:#fff4eb;--site-muted:#c6a995;--site-accent:#ff6a00;--site-soft:#32190d;--site-border:#633116;--electric:#ff7417}
+html{scroll-behavior:smooth;background:#100b08}
+body{background:radial-gradient(ellipse at 50% -18%,rgba(255,106,0,.22),transparent 42%),radial-gradient(circle at 8% 42%,rgba(255,106,0,.08),transparent 28%),linear-gradient(160deg,#100b08 0%,#160d08 48%,#0b0908 100%)!important;color:#fff4eb!important;font-family:'DM Sans',Arial,sans-serif}
+h1,h2,h3{color:#fff4eb!important} a{color:#ff9a35}
+header{position:sticky;top:0;z-index:30;display:grid;grid-template-columns:1fr;justify-items:center;gap:12px;padding:12px clamp(14px,3vw,34px);background:rgba(16,11,8,.88)!important;backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,116,23,.28)!important;box-shadow:0 8px 32px rgba(0,0,0,.28)}
+.brand{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:100%;max-width:1100px;gap:0}
+.brand>a{grid-column:1;grid-row:1;justify-self:start;display:flex;align-items:center}
+.brand img{height:76px;width:76px;object-fit:contain;border-radius:18px;filter:drop-shadow(0 0 16px rgba(255,106,0,.28))}
+.brand h1{grid-column:2;grid-row:1;justify-self:center;text-align:center;font-family:'DM Sans',sans-serif;font-size:clamp(1.8rem,4.5vw,3rem);font-weight:700;letter-spacing:.02em;white-space:nowrap;text-shadow:0 0 24px rgba(255,106,0,.25)}
+header nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+header nav a,header nav a:link,header nav a:visited{margin:0;padding:9px 16px;border:1px solid rgba(255,116,23,.3)!important;border-radius:999px;background:rgba(255,106,0,.08)!important;color:#ffe4d0!important;font-size:.9rem;font-weight:650;transition:all .2s ease}
+header nav a:hover{background:rgba(255,106,0,.2)!important;border-color:#ff7417!important;transform:translateY(-2px);box-shadow:0 0 20px rgba(255,106,0,.16)}
+.hero{position:relative;isolation:isolate;overflow:hidden;max-width:1160px;margin:30px auto 24px;padding:clamp(42px,7vw,88px) clamp(20px,5vw,64px);border:1px solid rgba(255,116,23,.34);border-radius:32px;background:radial-gradient(circle at 82% 18%,rgba(255,116,23,.28),transparent 24%),radial-gradient(circle at 16% 90%,rgba(255,106,0,.16),transparent 30%),linear-gradient(135deg,rgba(42,22,12,.98),rgba(20,13,10,.98) 62%,rgba(35,17,8,.98));box-shadow:0 22px 65px rgba(0,0,0,.36),inset 0 0 50px rgba(255,106,0,.035);text-align:center}
+.hero:before{content:"";position:absolute;z-index:-1;width:260px;height:260px;right:7%;top:8%;border-radius:50%;border:1px solid rgba(255,143,54,.24);box-shadow:0 0 35px rgba(255,106,0,.16),inset 0 0 40px rgba(255,106,0,.1);background:radial-gradient(circle,rgba(255,116,23,.16),transparent 68%);pointer-events:none}
+.hero:after{content:"";position:absolute;z-index:-1;width:380px;height:380px;right:2%;top:-10%;border-radius:50%;border:1px solid rgba(255,143,54,.12);pointer-events:none}
+.hero h2.accroche{font-family:'DM Sans',sans-serif;font-size:clamp(2.1rem,5.3vw,4rem);font-weight:750;letter-spacing:-.04em;margin:0 0 18px;text-shadow:0 0 28px rgba(255,106,0,.2)}
+.hero p{color:#d7bba7!important;font-size:clamp(1.05rem,2vw,1.22rem);max-width:700px;line-height:1.85}
+.btn,.duo-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 28px;border:1px solid rgba(255,190,135,.4)!important;border-radius:999px;background:linear-gradient(135deg,#ff9a35,#ff6500)!important;color:#1b0e07!important;font-weight:800;box-shadow:0 8px 28px rgba(255,106,0,.22),inset 0 1px rgba(255,255,255,.25);transition:transform .2s,box-shadow .2s,filter .2s}
+.btn:hover,.duo-btn:hover{color:#1b0e07!important;transform:translateY(-3px);filter:brightness(1.08);box-shadow:0 12px 34px rgba(255,106,0,.32)}
+.contactbar{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 22px;margin:26px auto 0;padding:12px 18px;border:1px solid rgba(255,116,23,.22);border-radius:16px;background:rgba(10,8,7,.35);width:fit-content;max-width:100%}
+.contactbar a{color:#ffbd86!important;overflow-wrap:anywhere}
+.features{max-width:1160px;gap:20px;padding:24px 20px 46px}
+.feature-card{position:relative;overflow:hidden;min-width:260px;padding:30px;border:1px solid rgba(255,116,23,.26)!important;border-radius:24px;background:linear-gradient(145deg,rgba(38,23,15,.98),rgba(23,15,11,.98))!important;color:#fff1e6!important;box-shadow:0 14px 36px rgba(0,0,0,.25);transition:transform .22s,border-color .22s,box-shadow .22s}
+.feature-card:before{content:"";display:block;width:42px;height:4px;margin-bottom:18px;border-radius:9px;background:linear-gradient(90deg,#ff6500,#ffb15e);box-shadow:0 0 16px rgba(255,106,0,.45)}
+.feature-card:hover{transform:translateY(-6px);border-color:rgba(255,145,65,.65)!important;box-shadow:0 20px 44px rgba(0,0,0,.34),0 0 24px rgba(255,106,0,.08)}
+.feature-card h3{font-family:'DM Sans',sans-serif;font-size:1.65rem;font-weight:700;color:#ffad69!important}
+.feature-card p{color:#d0b5a2!important;line-height:1.8}
+#contact-accueil{max-width:900px;margin:48px auto;padding:0 20px;text-align:center}
+#contact-accueil h2{font-family:'DM Sans',sans-serif;font-size:clamp(2rem,4vw,2.7rem);font-weight:750;color:#fff4eb!important}
+#contact-accueil .lead{color:#c6a995!important}
+#contact-accueil .card{background:linear-gradient(145deg,#24160f,#180f0b)!important;color:#fff1e6!important;border:1px solid rgba(255,116,23,.26)!important;border-radius:22px;padding:clamp(18px,3vw,28px);margin:16px 0;box-shadow:0 12px 32px rgba(0,0,0,.24)}
+#contact-accueil .card h3{color:#ffad69!important}
+#contact-accueil input,#contact-accueil textarea{background:#100b08!important;color:#fff4eb!important;border:1px solid #633116!important;border-radius:12px}
+#contact-accueil input:focus,#contact-accueil textarea:focus{outline:none;border-color:#ff8a2a!important;box-shadow:0 0 0 3px rgba(255,106,0,.15)}
+#contact-accueil .contact-note{color:#c6a995!important}
+footer{background:#0d0907!important;color:#bda18e!important;border-top:1px solid rgba(255,116,23,.22)!important}
+footer a{color:#ffad69!important}
+@media(max-width:640px){header{position:relative;padding:10px 12px;gap:8px}.brand img{height:60px;width:60px}.brand h1{font-size:clamp(1.35rem,6vw,2rem);white-space:normal}header nav{gap:6px}header nav a{font-size:.82rem;padding:8px 11px}.hero{margin:14px 12px;border-radius:22px;padding:36px 18px}.hero:before{width:160px;height:160px;right:-25px;top:8px}.features{gap:14px;padding:18px 14px 34px}.feature-card{min-width:min(100%,280px);padding:24px}#contact-accueil{margin:34px auto;padding:0 12px}footer{padding:28px 16px}}
+
 </style>
 </head>
 <body>
   <header>
     <div class="brand">
       <a href="/index.html"><img src="./rodolphe_torres_tirado_arrondi.png" alt="Logo officiel Rodolphe Torres Tirado"></a>
-      <h1>L'Espace Créatif</h1>
+      <h1>Esprit Créatif</h1>
     </div>
     <nav>
       <a href="#">Accueil</a>
-      <a href="#">Chansons</a>
-      <a href="#">Livres</a>
-      <a href="#">Rencontres</a>
+      <a href="#chansons">Chansons</a>
+      <a href="#livres">Livres</a>
+      <a href="#rencontres">Rencontres</a>
       <a href="#contact-accueil">Contact</a>
     </nav>
   </header>
@@ -162,34 +203,22 @@ header nav a:hover{filter:saturate(1.08);transform:translateY(-2px);box-shadow:0
       </div>
     </section>
     <section class="features">
-      <div class="feature-card">
-        <h3>Écrire</h3>
+      <div class="feature-card" id="livres">
+        <h3>Écrire &amp; publier</h3>
         <p>Des textes, des poèmes, des histoires ou des paroles de chansons. Un espace pour poser vos mots, sans jugement, et les partager avec le monde.</p>
       </div>
-      <div class="feature-card">
-        <h3>Composer</h3>
+      <div class="feature-card" id="chansons">
+        <h3>Chansons &amp; composition</h3>
         <p>La musique comme langage universel. Partagez vos mélodies, vos maquettes ou trouvez le musicien qui mettra en note vos plus beaux textes.</p>
       </div>
-      <div class="feature-card">
-        <h3>Se Rencontrer</h3>
+      <div class="feature-card" id="rencontres">
+        <h3>Rencontres créatives</h3>
         <p>Créer des contacts, échanger des idées, former des duos. Parce que la création prend tout son sens lorsqu'elle est partagée avec les autres.</p>
-      </div>
-    </section>
-    <section class="duo" aria-label="Mes autres sites">
-      <div class="duo-card">
-        <h2>Mes autres sites</h2>
-        <p>Retrouvez mes autres espaces en un clic.</p>
-        <div class="duo-list">
-          <div class="duo-item"><b>Guérisseur de l’Âme</b><span>Accompagnement spirituel et bien-être.</span><a class="duo-btn" href="https://guerisseur-dame.rodolphetorrestirado.com/">Accéder</a></div>
-          <div class="duo-item"><b>Ma Gestion Web</b><span>Présentation de Ma Gestion et accès à l’application.</span><a class="duo-btn" href="https://ma-gestion-web.rodolphetorrestirado.com/">Accéder</a></div>
-          <div class="duo-item"><b>BLEU PRO</b><span>Espace de présentation et d’accès à l’application.</span><a class="duo-btn" href="https://bleu-pro.rodolphetorrestirado.com/">Accéder</a></div>
-          <div class="duo-item"><b>Mon Nuage</b><span>Espace de documents et ressources.</span><a class="duo-btn" href="https://mon-nuage.rodolphetorrestirado.com/">Accéder</a></div>
-        </div>
       </div>
     </section>
     <section id="contact-accueil" aria-labelledby="contact-accueil-titre">
       <h2 id="contact-accueil-titre">Me contacter</h2>
-      <p class="lead">Ensemble, cheminons vers un mieux-être durable</p>
+      <p class="lead">Une idée, un texte ou une mélodie ? Parlons de votre projet créatif.</p>
       <div class="card">
         <h3>WhatsApp uniquement</h3>
         <p>07 69 73 73 56</p>
@@ -215,7 +244,6 @@ header nav a:hover{filter:saturate(1.08);transform:translateY(-2px);box-shadow:0
   <footer>
     <p>L'Espace Créatif · <a href="https://wa.me/33769737356">07 69 73 73 56 (WhatsApp uniquement)</a> · <a href="mailto:rodolphetorres@outlook.fr">rodolphetorres@outlook.fr</a></p>
   </footer>
-<script src="/pastel-theme.js"></script>
 <script src="/music-widget.js"></script>
 </body>
 </html>
