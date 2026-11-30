@@ -168,7 +168,8 @@ header nav a:hover{background:rgba(255,106,0,.2)!important;border-color:#ff7417!
 .contactbar a{color:#ffbd86!important;overflow-wrap:anywhere}
 .features{max-width:1160px;gap:20px;padding:24px 20px 46px}
 .feature-card{position:relative;overflow:hidden;min-width:260px;padding:30px;border:1px solid rgba(255,116,23,.26)!important;border-radius:24px;background:linear-gradient(145deg,rgba(38,23,15,.98),rgba(23,15,11,.98))!important;color:#fff1e6!important;box-shadow:0 14px 36px rgba(0,0,0,.25);transition:transform .22s,border-color .22s,box-shadow .22s}
-.feature-card:before{content:"";display:block;width:42px;height:4px;margin-bottom:18px;border-radius:9px;background:linear-gradient(90deg,#ff6500,#ffb15e);box-shadow:0 0 16px rgba(255,106,0,.45)}
+.feature-card:before{content:"";display:block;width:76px;height:5px;margin-bottom:18px;border-radius:9px;background:linear-gradient(90deg,#ff6500 0%,#ffb15e 24%,#fff0a6 48%,#ff8a00 72%,#ff6500 100%);background-size:220% 100%;box-shadow:0 0 12px rgba(255,106,0,.55),0 0 24px rgba(255,190,70,.28);animation:ecCardOrangeFlow 2.2s linear infinite}
+    @keyframes ecCardOrangeFlow{0%{background-position:100% 50%;filter:brightness(.95)}50%{filter:brightness(1.45)}100%{background-position:-120% 50%;filter:brightness(.95)}}
 .feature-card:hover{transform:translateY(-6px);border-color:rgba(255,145,65,.65)!important;box-shadow:0 20px 44px rgba(0,0,0,.34),0 0 24px rgba(255,106,0,.08)}
 .feature-card h3{font-family:'DM Sans',sans-serif;font-size:1.65rem;font-weight:700;color:#ffad69!important}
 .feature-card p{color:#d0b5a2!important;line-height:1.8}
