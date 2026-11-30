@@ -284,5 +284,10 @@ footer a{color:#ffad69!important}
     <p>L'Espace Créatif · <a href="https://wa.me/33769737356">07 69 73 73 56 (WhatsApp uniquement)</a> · <a href="mailto:rodolphetorres@outlook.fr">rodolphetorres@outlook.fr</a></p>
   </footer>
 <script src="/music-widget.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+(()=>{const url='https://lsvfgknxxbhpsgptfxwt.supabase.co',key='sb_publishable_EOu9Iteyr3zDCkWOMGzSUA_-6SM04ZM';const central=window.supabase.createClient(url,key,{auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});window.MON_UNIVERS_CENTRAL=central;(async()=>{try{const p=new URLSearchParams(location.hash.slice(1));const tokenHash=p.get('token_hash');if(tokenHash&&p.get('type')==='email'){const {error}=await central.auth.verifyOtp({token_hash:tokenHash,type:'email'});if(error)throw error;history.replaceState(null,'',location.pathname+location.search);}const {data,error}=await central.auth.getUser();if(error)throw error;if(data.user){const {data:access,error:a}=await central.from('app_access').select('access_level,managed_apps!inner(slug)').eq('user_id',data.user.id).eq('managed_apps.slug','espace-creatif').maybeSingle();if(a)throw a;if(!access)throw new Error('Accès Espace Créatif non attribué dans Mon Univers.');window.dispatchEvent(new CustomEvent('mon-univers-ready',{detail:{user:data.user,access:access.access_level}}));}}catch(error){console.warn('Connexion Mon Univers :',error.message);}})();})();
+</script>
 </body>
 </html>
