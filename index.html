@@ -185,13 +185,32 @@ footer{background:#0d0907!important;color:#bda18e!important;border-top:1px solid
 footer a{color:#ffad69!important}
 @media(max-width:640px){header{position:relative;padding:10px 12px;gap:8px}.brand img{height:60px;width:60px}.brand h1{font-size:clamp(1.35rem,6vw,2rem);white-space:normal}header nav{gap:6px}header nav a{font-size:.82rem;padding:8px 11px}.hero{margin:14px 12px;border-radius:22px;padding:36px 18px}.hero:before{width:160px;height:160px;right:-25px;top:8px}.features{gap:14px;padding:18px 14px 34px}.feature-card{min-width:min(100%,280px);padding:24px}#contact-accueil{margin:34px auto;padding:0 12px}footer{padding:28px 16px}}
 
+
+/* Le reflet orange parcourt les lettres E → S → P → I → C → E. */
+.animated-title .title-letter{
+  display:inline-block;
+  color:#fff4eb;
+  animation:ecTitleLetter 3.75s steps(1,end) infinite;
+  will-change:color,text-shadow,transform;
+}
+.animated-title .title-e{animation-delay:0s}
+.animated-title .title-s{animation-delay:.75s}
+.animated-title .title-p{animation-delay:1.5s}
+.animated-title .title-i{animation-delay:2.25s}
+.animated-title .title-c{animation-delay:3s}
+@keyframes ecTitleLetter{
+  0%,17%{color:#ff7900;text-shadow:0 0 7px #ff7900,0 0 17px #ff8c19,0 0 30px rgba(255,111,0,.9);transform:scale(1.13)}
+  18%,100%{color:#fff4eb;text-shadow:0 0 24px rgba(255,106,0,.25);transform:scale(1)}
+}
+@media(prefers-reduced-motion:reduce){.animated-title .title-letter{animation:none}.animated-title .title-e{color:#ff7900;text-shadow:0 0 12px #ff7900}}
+
 </style>
 </head>
 <body>
   <header>
     <div class="brand">
       <a href="/index.html"><img src="./rodolphe_torres_tirado_arrondi.png" alt="Logo officiel Rodolphe Torres Tirado"></a>
-      <h1>Esprit Créatif</h1>
+      <h1 class="animated-title" aria-label="Esprit Créatif"><span class="title-letter title-e">E</span><span class="title-letter title-s">s</span><span class="title-letter title-p">p</span>rit <span class="title-letter title-i">i</span>t <span class="title-letter title-c">C</span>réatif</h1>
     </div>
     <nav>
       <a href="#">Accueil</a>
