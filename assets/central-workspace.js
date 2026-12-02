@@ -14,7 +14,7 @@ function el(tag,text){const node=document.createElement(tag);if(text)node.textCo
 async function authorized(){
  const {data,error}=await client.auth.getUser();if(error)throw error;if(!data.user)return false;
  const a=await client.from('app_access').select('access_level,managed_apps!inner(slug)').eq('user_id',data.user.id).eq('managed_apps.slug','espace-creatif').maybeSingle();
- if(a.error)throw a.error;if(!a.data||!['admin','user'].includes(a.data.access_level))return false;
+ if(a.error)throw a.error;if(!a.data||!['admin','user','viewer'].includes(a.data.access_level))return false;
  owner=data.user;access=true;accessLevel=a.data.access_level;section.hidden=false;form.hidden=accessLevel==='viewer';if(accessLevel==='viewer')say('Mode invité : consultation uniquement.');await load();return true;
 }
 async function load(){
