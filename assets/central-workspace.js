@@ -8,14 +8,14 @@ const list=section.querySelector('[data-list]');
 const title=section.querySelector('[name="title"]');
 const summary=section.querySelector('[name="summary"]');
 const body=section.querySelector('[name="body"]');
-let owner=null,access=false;
+let owner=null,access=false,accessLevel='viewer';
 const say=message=>{status.textContent=message;};
 function el(tag,text){const node=document.createElement(tag);if(text)node.textContent=text;return node;}
 async function authorized(){
  const {data,error}=await client.auth.getUser();if(error)throw error;if(!data.user)return false;
  const a=await client.from('app_access').select('access_level,managed_apps!inner(slug)').eq('user_id',data.user.id).eq('managed_apps.slug','espace-creatif').maybeSingle();
  if(a.error)throw a.error;if(!a.data||!['admin','user'].includes(a.data.access_level))return false;
- owner=data.user;access=true;section.hidden=false;await load();return true;
+ owner=data.user;access=true;accessLevel=a.data.access_level;section.hidden=false;form.hidden=accessLevel==='viewer';if(accessLevel==='viewer')say('Mode invité : consultation uniquement.');await load();return true;
 }
 async function load(){
  list.replaceChildren();const {data,error}=await client.from('app_records').select('id,record_key,payload,updated_at').eq('owner_id',owner.id).eq('app_slug','espace-creatif').eq('module_key','creations').order('updated_at',{ascending:false});
@@ -23,9 +23,9 @@ async function load(){
  for(const row of data||[]){
   const card=el('article');card.className='card';const h=el('h3',row.payload?.title||'Création sans titre');const p=el('p',row.payload?.summary||'');const text=el('p',row.payload?.body||'');const meta=el('small','Enregistré dans Mon Univers · '+new Date(row.updated_at).toLocaleString('fr-FR'));
   const actions=el('div');actions.className='creative-central-actions';
-  const edit=el('button','Modifier');edit.type='button';edit.onclick=()=>{title.value=row.payload?.title||'';summary.value=row.payload?.summary||'';body.value=row.payload?.body||'';form.dataset.editId=row.record_key;title.focus();};
+  if(accessLevel!=='viewer'){const edit=el('button','Modifier');edit.type='button';edit.onclick=()=>{title.value=row.payload?.title||'';summary.value=row.payload?.summary||'';body.value=row.payload?.body||'';form.dataset.editId=row.record_key;title.focus();};
   const del=el('button','Supprimer');del.type='button';del.onclick=async()=>{if(!confirm('Supprimer cette création de Mon Univers ?'))return;del.disabled=true;try{const result=await client.from('app_records').delete().eq('owner_id',owner.id).eq('app_slug','espace-creatif').eq('module_key','creations').eq('record_key',row.record_key);if(result.error)throw result.error;await load();say('Création supprimée de Mon Univers.');}catch(e){say('Suppression non confirmée : '+e.message);del.disabled=false;}};
-  actions.append(edit,del);card.append(h,meta,p,text,actions);list.append(card);
+  actions.append(edit,del);card.append(h,meta,p,text,actions);}else{card.append(h,meta,p,text);}list.append(card);
  }
  if(!data?.length)list.append(el('p','Aucune création enregistrée pour le moment.'));
 }
