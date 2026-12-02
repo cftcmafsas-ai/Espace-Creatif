@@ -269,6 +269,19 @@ footer a{color:#ffad69!important}
         <div data-list></div>
       </div>
     </section>
+    <section id="espace-creatif-access-admin" class="duo" hidden aria-labelledby="espace-creatif-access-title">
+      <div class="duo-card">
+        <h2 id="espace-creatif-access-title">Gestion des accès · Espace Créatif</h2>
+        <p>Invitez des personnes et attribuez leur rôle : administrateur, client ou invité. Les autorisations sont centralisées dans Mon Univers.</p>
+        <form id="creative-access-invite" class="creative-central-form">
+          <label>Adresse e-mail de la personne<input name="email" type="email" autocomplete="email" required></label>
+          <label>Rôle<select name="role"><option value="user">Client</option><option value="viewer">Invité</option><option value="admin">Administrateur</option></select></label>
+          <button class="duo-btn" type="submit">Envoyer l’invitation</button>
+        </form>
+        <p id="creative-access-status" data-status role="status" aria-live="polite"></p>
+        <div id="creative-access-members" data-list></div>
+      </div>
+    </section>
     <section id="contact-accueil" aria-labelledby="contact-accueil-titre">
       <h2 id="contact-accueil-titre">Me contacter</h2>
       <p class="lead">Une idée, un texte ou une mélodie ? Parlons de votre projet créatif.</p>
@@ -305,6 +318,7 @@ footer a{color:#ffad69!important}
 </script>
 <script src="/assets/central-notice.js" defer></script>
 <script src="/assets/central-workspace.js?v=1" defer></script>
+<script src="/assets/access-roles.js?v=1" defer></script>
 <script src="/assistant-mon-univers.js?v=1" defer></script>
 </body>
 </html>
