@@ -279,7 +279,22 @@ main section[id],main .feature-card[id]{scroll-margin-top:180px}
   main section[id],main .feature-card[id]{scroll-margin-top:190px}
 }
 </style>
-<style id="central-workspace-style">.creative-central-form{text-align:left;display:grid;gap:12px;margin:18px 0}.creative-central-form label{display:grid;gap:6px}.creative-central-form input,.creative-central-form textarea{width:100%;padding:12px;border:1px solid var(--site-border,#c7d8c6);border-radius:12px;font:inherit}.creative-central-form button{justify-self:start;border:0;cursor:pointer}.creative-central-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.creative-central-actions button{border:1px solid var(--site-border,#c7d8c6);border-radius:999px;padding:8px 14px;cursor:pointer}.creative-central-form button:disabled,.creative-central-actions button:disabled{opacity:.55}</style></head>
+<style id="central-workspace-style">.creative-central-form{text-align:left;display:grid;gap:12px;margin:18px 0}.creative-central-form label{display:grid;gap:6px}.creative-central-form input,.creative-central-form textarea{width:100%;padding:12px;border:1px solid var(--site-border,#c7d8c6);border-radius:12px;font:inherit}.creative-central-form button{justify-self:start;border:0;cursor:pointer}.creative-central-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.creative-central-actions button{border:1px solid var(--site-border,#c7d8c6);border-radius:999px;padding:8px 14px;cursor:pointer}.creative-central-form button:disabled,.creative-central-actions button:disabled{opacity:.55}</style><style id="creative-fixed-header-final">
+/* En-tête toujours ancré en haut de la fenêtre, sur ordinateur et mobile. */
+html,body{scroll-padding-top:190px!important}
+body>header{
+  position:fixed!important;
+  inset:0 0 auto 0!important;
+  width:100%!important;
+  max-width:none!important;
+  z-index:99999!important;
+  transform:none!important;
+  margin:0!important;
+}
+body>main{padding-top:190px!important}
+body>main section[id],body>main .feature-card[id]{scroll-margin-top:205px!important}
+@media(max-width:640px){body>main{padding-top:210px!important}body>main section[id],body>main .feature-card[id]{scroll-margin-top:225px!important}}
+</style></head>
 <body>
 <header>
     <div class="brand">
