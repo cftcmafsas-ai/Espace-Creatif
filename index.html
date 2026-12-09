@@ -212,12 +212,61 @@ footer a{color:#ffad69!important}
   7.51%,100%{color:#fff4eb;text-shadow:0 0 24px rgba(255,106,0,.25);transform:scale(1)}
 }
 @media(prefers-reduced-motion:reduce){.animated-title .title-letter{animation:none}.animated-title .title-letter:first-child{color:#ff7900;text-shadow:0 0 12px #ff7900}}
+
+/* Fond d'écran officiel et interface totalement transparente. */
+html,body{min-height:100%;background:#100b08!important}
+body{
+  background-image:url("./Ecran%20Esprits%20Creatif.PNG")!important;
+  background-position:center center!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+  background-attachment:fixed!important;
+  background-color:#100b08!important;
+}
+header,footer,.hero,.feature-card,.duo-card,#contact-accueil .card,.contactbar{
+  background:transparent!important;
+  background-color:transparent!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+header{border-bottom:0!important}
+header nav a,header nav a:link,header nav a:visited{
+  background:transparent!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+  color:#fff!important;
+  text-shadow:0 1px 5px rgba(0,0,0,.9),0 0 12px rgba(0,0,0,.65);
+}
+header nav a:hover{
+  background:transparent!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+  color:#ffb36b!important;
+}
+.hero:before,.hero:after,.feature-card:before{display:none!important}
+.hero h2,.hero p,.feature-card h3,.feature-card p,
+.duo-card h2,.duo-card p,#contact-accueil h2,
+#contact-accueil .lead,#contact-accueil .card h3,
+#contact-accueil .card p,footer,footer p{
+  text-shadow:0 2px 7px rgba(0,0,0,.9),0 0 16px rgba(0,0,0,.65);
+}
+.brand h1,.brand img{filter:drop-shadow(0 3px 12px rgba(0,0,0,.85))}
+#contact-accueil input,#contact-accueil textarea{
+  background:transparent!important;
+  border-color:rgba(255,255,255,.55)!important;
+  color:#fff!important;
+  box-shadow:none!important;
+}
+#contact-accueil input::placeholder,#contact-accueil textarea::placeholder{color:rgba(255,255,255,.8)}
+@media(prefers-reduced-motion:reduce){body{background-attachment:scroll!important}}
 </style>
 <style id="central-workspace-style">.creative-central-form{text-align:left;display:grid;gap:12px;margin:18px 0}.creative-central-form label{display:grid;gap:6px}.creative-central-form input,.creative-central-form textarea{width:100%;padding:12px;border:1px solid var(--site-border,#c7d8c6);border-radius:12px;font:inherit}.creative-central-form button{justify-self:start;border:0;cursor:pointer}.creative-central-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.creative-central-actions button{border:1px solid var(--site-border,#c7d8c6);border-radius:999px;padding:8px 14px;cursor:pointer}.creative-central-form button:disabled,.creative-central-actions button:disabled{opacity:.55}</style></head>
 <body>
 <header>
     <div class="brand">
-      <a href="/index.html"><img src="./rodolphe_torres_tirado_arrondi.png" alt="Logo officiel Rodolphe Torres Tirado"></a>
+      <a href="/index.html"><img src="./Logo%20Rodolphe%20arrondi.JPG" alt="Logo officiel Rodolphe Torres Tirado"></a>
       <h1 class="animated-title" aria-label="Esprit Créatif"><span class="title-letter">E</span><span class="title-letter">s</span><span class="title-letter">p</span><span class="title-letter">r</span><span class="title-letter">i</span><span class="title-letter">t</span><span class="title-space"> </span><span class="title-letter">C</span><span class="title-letter">r</span><span class="title-letter">é</span><span class="title-letter">a</span><span class="title-letter">t</span><span class="title-letter">i</span><span class="title-letter">f</span></h1>
     </div>
     <nav>
